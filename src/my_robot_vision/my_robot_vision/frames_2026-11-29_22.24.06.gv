@@ -1,0 +1,18 @@
+digraph G {
+"world" -> "cubo_rojo_0"[label=" Broadcaster: default_authority\nAverage rate: 15.566\nBuffer length: 2.377\nMost recent transform: 140.08\nOldest transform: 137.703\n"];
+"world" -> "cubo_rojo_1"[label=" Broadcaster: default_authority\nAverage rate: 15.566\nBuffer length: 2.377\nMost recent transform: 140.08\nOldest transform: 137.703\n"];
+"world" -> "cubo_verde_2"[label=" Broadcaster: default_authority\nAverage rate: 15.566\nBuffer length: 2.377\nMost recent transform: 140.08\nOldest transform: 137.703\n"];
+"world" -> "cubo_verde_3"[label=" Broadcaster: default_authority\nAverage rate: 15.566\nBuffer length: 2.377\nMost recent transform: 140.08\nOldest transform: 137.703\n"];
+"world" -> "cubo_azul_4"[label=" Broadcaster: default_authority\nAverage rate: 15.566\nBuffer length: 2.377\nMost recent transform: 140.08\nOldest transform: 137.703\n"];
+"world" -> "cubo_azul_5"[label=" Broadcaster: default_authority\nAverage rate: 15.566\nBuffer length: 2.377\nMost recent transform: 140.08\nOldest transform: 137.703\n"];
+"base_top_link" -> "link_1"[label=" Broadcaster: default_authority\nAverage rate: 20.253\nBuffer length: 2.37\nMost recent transform: 140.07\nOldest transform: 137.7\n"];
+"base_link" -> "base_top_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"link_1" -> "link_2"[label=" Broadcaster: default_authority\nAverage rate: 20.253\nBuffer length: 2.37\nMost recent transform: 140.07\nOldest transform: 137.7\n"];
+"link_2" -> "link_3"[label=" Broadcaster: default_authority\nAverage rate: 20.253\nBuffer length: 2.37\nMost recent transform: 140.07\nOldest transform: 137.7\n"];
+"link_3" -> "effector_link"[label=" Broadcaster: default_authority\nAverage rate: 20.253\nBuffer length: 2.37\nMost recent transform: 140.07\nOldest transform: 137.7\n"];
+"world" -> "base_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+edge [style=invis];
+ subgraph cluster_legend { style=bold; color=black; label ="view_frames Result";
+"Recorded at time: 1796012646.8346133"[ shape=plaintext ] ;
+}->"world";
+}

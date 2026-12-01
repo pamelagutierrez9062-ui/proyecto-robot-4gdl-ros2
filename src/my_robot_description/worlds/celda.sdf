@@ -1,0 +1,138 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <world name="celda_trabajo">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <!-- Suelo -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision"><geometry><plane><normal>0 0 1</normal></plane></geometry></collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+          <material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Mesa frente al robot -->
+    <model name="mesa">
+      <static>true</static>
+      <pose>0.40 0 0.125 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.55 0.85 0.25</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.55 0.85 0.25</size></box></geometry>
+          <material><ambient>0.9 0.9 0.9 1</ambient><diffuse>0.9 0.9 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Camara fija mirando hacia la mesa -->
+    <model name="camara_cenital">
+      <static>true</static>
+      <pose>0.40 0 0.95 0 1.5708 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.04 0.08 0.04</size></box></geometry>
+          <material><ambient>0.1 0.1 0.1 1</ambient></material>
+        </visual>
+        <sensor name="camera" type="camera">
+          <camera>
+            <horizontal_fov>1.047</horizontal_fov>
+            <image><width>640</width><height>480</height></image>
+            <clip><near>0.1</near><far>5.0</far></clip>
+          </camera>
+          <always_on>1</always_on>
+          <update_rate>15</update_rate>
+          <visualize>true</visualize>
+          <topic>camera/image</topic>
+        </sensor>
+      </link>
+    </model>
+
+    <!-- 6 Cubos dentro del alcance basico del brazo (X=0.22, Y entre -0.16 y +0.16, Z=0.27) -->
+    <model name="cubo_rojo_1">
+      <pose>0.22 -0.16 0.27 0 0 0</pose>
+      <link name="link">
+        <inertial><mass>0.05</mass><inertia><ixx>0.00001</ixx><iyy>0.00001</iyy><izz>0.00001</izz></inertia></inertial>
+        <collision name="col"><geometry><box><size>0.04 0.04 0.04</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.04 0.04 0.04</size></box></geometry>
+          <material><ambient>1 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cubo_rojo_2">
+      <pose>0.22 -0.095 0.27 0 0 0</pose>
+      <link name="link">
+        <inertial><mass>0.05</mass><inertia><ixx>0.00001</ixx><iyy>0.00001</iyy><izz>0.00001</izz></inertia></inertial>
+        <collision name="col"><geometry><box><size>0.04 0.04 0.04</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.04 0.04 0.04</size></box></geometry>
+          <material><ambient>1 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cubo_verde_1">
+      <pose>0.22 -0.032 0.27 0 0 0</pose>
+      <link name="link">
+        <inertial><mass>0.05</mass><inertia><ixx>0.00001</ixx><iyy>0.00001</iyy><izz>0.00001</izz></inertia></inertial>
+        <collision name="col"><geometry><box><size>0.04 0.04 0.04</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.04 0.04 0.04</size></box></geometry>
+          <material><ambient>0 1 0 1</ambient><diffuse>0 1 0 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cubo_verde_2">
+      <pose>0.22 0.032 0.27 0 0 0</pose>
+      <link name="link">
+        <inertial><mass>0.05</mass><inertia><ixx>0.00001</ixx><iyy>0.00001</iyy><izz>0.00001</izz></inertia></inertial>
+        <collision name="col"><geometry><box><size>0.04 0.04 0.04</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.04 0.04 0.04</size></box></geometry>
+          <material><ambient>0 1 0 1</ambient><diffuse>0 1 0 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cubo_azul_1">
+      <pose>0.22 0.095 0.27 0 0 0</pose>
+      <link name="link">
+        <inertial><mass>0.05</mass><inertia><ixx>0.00001</ixx><iyy>0.00001</iyy><izz>0.00001</izz></inertia></inertial>
+        <collision name="col"><geometry><box><size>0.04 0.04 0.04</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.04 0.04 0.04</size></box></geometry>
+          <material><ambient>0 0 1 1</ambient><diffuse>0 0 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cubo_azul_2">
+      <pose>0.22 0.16 0.27 0 0 0</pose>
+      <link name="link">
+        <inertial><mass>0.05</mass><inertia><ixx>0.00001</ixx><iyy>0.00001</iyy><izz>0.00001</izz></inertia></inertial>
+        <collision name="col"><geometry><box><size>0.04 0.04 0.04</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.04 0.04 0.04</size></box></geometry>
+          <material><ambient>0 0 1 1</ambient><diffuse>0 0 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>
